@@ -302,7 +302,7 @@ if (Date.now() >= end) {
   const cards = CONFIG.zips.map(({id, fotos, peso}, i) => `<div class="card"><h3>Fotos · Parte ${i + 1} de ${CONFIG.zips.length}</h3><p>${fotos} fotos en calidad original · ZIP de ${peso}</p>
      <a class="btn" ${id ? `href="${dl(id)}"` : 'aria-disabled="true"'}>${icon('dl')}${id ? 'Descargar' : 'Muy pronto'}</a></div>`);
   if (CONFIG.videoId) cards.unshift(`<div class="card"><h3>Video resumen</h3><p>Video completo de la fiesta en MP4, en su calidad original (12,4 GB).</p><a class="btn" href="${dl(CONFIG.videoId)}">${icon('dl')}Descargar</a></div>`);
-  if (CONFIG.carpeta) cards.push(`<div class="card"><h3>Carpeta completa</h3><p>Abre la carpeta en Google Drive para elegir y bajar fotos sueltas en calidad original.</p><a class="btn ghost" href="${CONFIG.carpeta}" target="_blank" rel="noopener">Abrir carpeta</a></div>`);
+  if (CONFIG.carpeta) cards.push(`<div class="card"><h3>Carpeta completa</h3><p>Abre la carpeta de Google Drive con el video y los 4 ZIP. No necesitas cuenta de Google.</p><a class="btn ghost" href="${CONFIG.carpeta}" target="_blank" rel="noopener">Abrir carpeta</a></div>`);
   $('cards').innerHTML = cards.join('');
 
   /* galería */
