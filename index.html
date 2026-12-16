@@ -64,7 +64,10 @@ blockquote b{color:var(--wine)}
 .note p{margin:0}
 /* video */
 .player{position:relative;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.player .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(180deg,rgba(6,16,42,.1),rgba(6,16,42,.75))}
+.player .ov strong{display:block;font-family:Cinzel,serif;font-size:clamp(22px,4vw,36px);margin-bottom:4px}
+.player .ov span{display:block;color:#e2e5ee;margin-bottom:16px;font-size:15px}
 .player .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#c9cfdf}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:99px;font:700 16px Mulish,sans-serif;text-decoration:none;background:var(--gold);color:#1b1503;border:0;cursor:pointer}
@@ -184,7 +187,6 @@ footer .star{width:30px;height:30px;margin:0 auto 10px}
    <p id="note-text">Este enlace está habilitado por tiempo limitado. Descarga el video y tus fotos favoritas mientras esté disponible: después de la fecha indicada la página se cerrará.</p>
   </div>
   <div class="player" id="player"></div>
-  <div class="row" id="video-btns"></div>
  </div>
 </section>
 
@@ -234,10 +236,8 @@ footer .star{width:30px;height:30px;margin:0 auto 10px}
 const CONFIG = {
   // Fecha y hora en que se cierra la página (hora de Perú, -05:00). Para ampliar un mes, cambia esta fecha.
   vence: '2027-01-16T23:59:00-05:00',
-  // ID del video ligero en Google Drive (lo que va entre /d/ y /view en el enlace de compartir)
+  // ID del video original en Google Drive
   videoId: '1h7SliZwNHjMtw1Bncf9tHJK-g1WAi44A',
-  // Video original (opcional, 12 GB)
-  videoOriginalId: '',
   // IDs de los 4 ZIP de fotos en Google Drive
   zips: [
     {id: '1pLHT4Wm54E9-3RVni7HuNQ10Tf9nGVm6', fotos: 196, peso: '1,2 GB'},
@@ -292,16 +292,10 @@ if (Date.now() >= end) {
   tick(); setInterval(tick, 1000);
 
   /* video */
-  if (CONFIG.videoId) {
-    $('player').innerHTML = `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(CONFIG.videoId)}/preview" allow="autoplay; fullscreen" allowfullscreen title="Video resumen de la promoción"></iframe>`;
-  } else {
-    $('player').innerHTML = `<div class="ph"><div>${icon('play').replace('<svg', '<svg style="width:56px;height:56px;color:#f2c14e;margin:0 auto 10px"')}<br>El video estará aquí muy pronto.</div></div>`;
-  }
-  const vb = [];
-  if (CONFIG.videoId) vb.push(`<a class="btn" href="${dl(CONFIG.videoId)}">${icon('dl')}Descargar video <small>(${CONFIG.videoPeso})</small></a>`,
-                              `<a class="btn ghost" href="https://drive.google.com/file/d/${encodeURIComponent(CONFIG.videoId)}/view" target="_blank" rel="noopener">${icon('play')}Abrir en Google Drive</a>`);
-  if (CONFIG.videoOriginalId) vb.push(`<a class="btn ghost" href="${dl(CONFIG.videoOriginalId)}">${icon('dl')}Video original <small>(12 GB)</small></a>`);
-  $('video-btns').innerHTML = vb.join('');
+  $('player').innerHTML = `<img src="video-portada.jpg" alt="" loading="lazy"><div class="ov"><div>
+    <strong>Video resumen de la fiesta</strong><span>1 h 10 min · MP4 en calidad original · ${CONFIG.videoPeso}</span>
+    ${CONFIG.videoId ? `<a class="btn" href="${dl(CONFIG.videoId)}">${icon('dl')}Descargar video</a>` : '<span>Disponible muy pronto</span>'}
+  </div></div>`;
 
   /* descargas */
   $('vsize').textContent = CONFIG.videoPeso;
